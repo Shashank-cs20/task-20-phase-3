@@ -418,7 +418,7 @@ aws ses send-email \
 
 echo "digest sent to $TO"
 
- k8s/production/pilot-digest-cronjob.yaml
+k8s/production/pilot-digest-cronjob.yaml
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -445,7 +445,7 @@ kubectl apply -f k8s/production/pilot-digest-cronjob.yaml
 Step 5 — End-to-end demo (Stage E)
 
 !/bin/bash
- scripts/pilot-demo.sh
+#scripts/pilot-demo.sh
 set -euo pipefail
 
 PILOT="pilot-acme"
