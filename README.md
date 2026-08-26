@@ -418,6 +418,27 @@ aws ses send-email \
 
 echo "digest sent to $TO"
 
+ k8s/production/pilot-digest-cronjob.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pilot-weekly-digest
+  namespace: production
+spec:
+  schedule: "0 9 * * 1"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: digest
+              image: yourusername/my-app:latest
+              command: ["/bin/bash", "scripts/pilot-health-digest.sh"]
+              envFrom:
+                - secretRef:
+                    name: app-secrets
+
 kubectl apply -f k8s/production/pilot-slo-alerts.yaml
 kubectl apply -f k8s/production/pilot-digest-cronjob.yaml
 
